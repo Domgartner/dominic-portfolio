@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Covered_By_Your_Grace, Familjen_Grotesk } from "next/font/google";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import "./globals.css";
 
 const familjen = Familjen_Grotesk({
@@ -26,7 +27,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${familjen.variable} ${handwriting.variable} antialiased`}
     >
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        {children}
+        <GoogleAnalytics />
+      </body>
     </html>
   );
 }

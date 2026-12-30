@@ -21,3 +21,7 @@ A tiny planet where every project is a landmark. Built with Next.js (App Router)
 The form sends through EmailJS, like the previous site. Copy `.env.example` to `.env.local` and fill in the three keys. Set the same keys wherever the site is hosted. Without them, the form opens the visitor's own email app.
 
 Each project has its own address, such as `/#rolling-stones`.
+
+## Google Analytics
+
+Set `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` to the GA4 measurement ID (it starts with `G-`) wherever the site is hosted, then redeploy. Without it, Google Analytics is not loaded.
