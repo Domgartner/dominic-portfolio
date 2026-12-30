@@ -16,9 +16,12 @@ const handwriting = Covered_By_Your_Grace({
 });
 
 export const metadata: Metadata = {
+  // Link previews need full addresses. The picture is opengraph-image.jpg.
+  metadataBase: new URL("https://dominicgartner-portfolio.vercel.app"),
   title: "Dominic Gartner",
   description:
     "Portfolio of Dominic Gartner, a software engineer based in Calgary, Canada.",
+  openGraph: { type: "website", url: "/" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
