@@ -2,7 +2,7 @@
 
 import { useFrame } from "@react-three/fiber";
 import { useRef, type ComponentType } from "react";
-import type { Group, Mesh } from "three";
+import type { Group /* , Mesh */ } from "three";
 import { useReducedMotion } from "@/lib/useMediaQuery";
 import {
   Arch,
@@ -12,7 +12,7 @@ import {
   Cylinder,
   Ring,
   Roof,
-  type Paint,
+  // type Paint,
 } from "./shapes";
 
 const SIDES = [1, -1] as const;
@@ -23,33 +23,34 @@ const CORNERS = [
   [-1, -1],
 ] as const;
 
-function Museum() {
-  const columns = [-2, -1, 0, 1, 2];
-  return (
-    <>
-      <Box size={[0.2, 0.03, 0.14]} at={[0, 0.01, 0]} color="stone" />
-      <Roof
-        half={0.2}
-        height={0.09}
-        depth={0.14}
-        at={[0, 0.2, 0]}
-        color="stone"
-      />
-      <Box size={[0.13, 0.09, 0.08]} at={[0, 0.12, 0]} color="amber" />
-      {columns.map((x) =>
-        SIDES.map((z) => (
-          <Cylinder
-            key={`${x}${z}`}
-            r={0.017}
-            half={0.085}
-            at={[x * 0.075, 0.12, z * 0.11]}
-            color="stone"
-          />
-        )),
-      )}
-    </>
-  );
-}
+// Hidden for now, with its project.
+// function Museum() {
+//   const columns = [-2, -1, 0, 1, 2];
+//   return (
+//     <>
+//       <Box size={[0.2, 0.03, 0.14]} at={[0, 0.01, 0]} color="stone" />
+//       <Roof
+//         half={0.2}
+//         height={0.09}
+//         depth={0.14}
+//         at={[0, 0.2, 0]}
+//         color="stone"
+//       />
+//       <Box size={[0.13, 0.09, 0.08]} at={[0, 0.12, 0]} color="amber" />
+//       {columns.map((x) =>
+//         SIDES.map((z) => (
+//           <Cylinder
+//             key={`${x}${z}`}
+//             r={0.017}
+//             half={0.085}
+//             at={[x * 0.075, 0.12, z * 0.11]}
+//             color="stone"
+//           />
+//         )),
+//       )}
+//     </>
+//   );
+// }
 
 function Stones() {
   return (
@@ -108,18 +109,19 @@ function DogHouse() {
   );
 }
 
-function LetterTiles() {
-  const colors: Paint[] = ["slate", "green", "slate", "yellow"];
-  return colors.map((color, i) => (
-    <Box
-      key={i}
-      size={[0.045, 0.045, 0.045]}
-      round={0.012}
-      at={[i * 0.105 - 0.157, 0.055, 0]}
-      color={color}
-    />
-  ));
-}
+// Hidden for now, with its project.
+// function LetterTiles() {
+//   const colors: Paint[] = ["slate", "green", "slate", "yellow"];
+//   return colors.map((color, i) => (
+//     <Box
+//       key={i}
+//       size={[0.045, 0.045, 0.045]}
+//       round={0.012}
+//       at={[i * 0.105 - 0.157, 0.055, 0]}
+//       color={color}
+//     />
+//   ));
+// }
 
 function Pencil() {
   return (
@@ -277,57 +279,59 @@ function Plane() {
   );
 }
 
-function NodeTree() {
-  return (
-    <>
-      <Ball r={0.046} at={[0, 0.4, 0]} color="amber" />
-      {SIDES.map((s) => (
-        <group key={s}>
-          <Bar
-            from={[0, 0.4, 0]}
-            to={[s * 0.13, 0.25, 0]}
-            r={0.009}
-            color="white"
-          />
-          <Ball r={0.04} at={[s * 0.13, 0.25, 0]} color="violet" />
-          {SIDES.map((t) => (
-            <group key={t} position={[s * 0.13, 0.25, 0]}>
-              <Bar
-                from={[0, 0, 0]}
-                to={[t * 0.065, -0.15, 0]}
-                r={0.008}
-                color="white"
-              />
-              <Ball r={0.035} at={[t * 0.065, -0.15, 0]} color="green" />
-            </group>
-          ))}
-        </group>
-      ))}
-    </>
-  );
-}
+// Hidden for now, with its project.
+// function NodeTree() {
+//   return (
+//     <>
+//       <Ball r={0.046} at={[0, 0.4, 0]} color="amber" />
+//       {SIDES.map((s) => (
+//         <group key={s}>
+//           <Bar
+//             from={[0, 0.4, 0]}
+//             to={[s * 0.13, 0.25, 0]}
+//             r={0.009}
+//             color="white"
+//           />
+//           <Ball r={0.04} at={[s * 0.13, 0.25, 0]} color="violet" />
+//           {SIDES.map((t) => (
+//             <group key={t} position={[s * 0.13, 0.25, 0]}>
+//               <Bar
+//                 from={[0, 0, 0]}
+//                 to={[t * 0.065, -0.15, 0]}
+//                 r={0.008}
+//                 color="white"
+//               />
+//               <Ball r={0.035} at={[t * 0.065, -0.15, 0]} color="green" />
+//             </group>
+//           ))}
+//         </group>
+//       ))}
+//     </>
+//   );
+// }
 
-function Candle() {
-  const flame = useRef<Mesh>(null);
-  const still = useReducedMotion();
-  useFrame(({ clock }) => {
-    if (!flame.current || still) return;
-    const t = clock.elapsedTime;
-    flame.current.scale.y =
-      1.9 + Math.sin(t * 9) * 0.14 + Math.sin(t * 23) * 0.08;
-  });
-  return (
-    <>
-      <Cylinder r={0.1} half={0.014} at={[0, 0.015, 0]} color="wood" />
-      <Cylinder r={0.05} half={0.105} at={[0, 0.13, 0]} color="white" />
-      <Bar from={[0, 0.235, 0]} to={[0, 0.26, 0]} r={0.004} color="dark" />
-      <mesh ref={flame} position={[0, 0.3, 0]} scale={[1, 1.9, 1]}>
-        <sphereGeometry args={[0.024, 20, 16]} />
-        <meshBasicMaterial color={[2.6, 1.5, 0.5]} />
-      </mesh>
-    </>
-  );
-}
+// Hidden for now, with its project.
+// function Candle() {
+//   const flame = useRef<Mesh>(null);
+//   const still = useReducedMotion();
+//   useFrame(({ clock }) => {
+//     if (!flame.current || still) return;
+//     const t = clock.elapsedTime;
+//     flame.current.scale.y =
+//       1.9 + Math.sin(t * 9) * 0.14 + Math.sin(t * 23) * 0.08;
+//   });
+//   return (
+//     <>
+//       <Cylinder r={0.1} half={0.014} at={[0, 0.015, 0]} color="wood" />
+//       <Cylinder r={0.05} half={0.105} at={[0, 0.13, 0]} color="white" />
+//       <Bar from={[0, 0.235, 0]} to={[0, 0.26, 0]} r={0.004} color="dark" />
+//       <mesh ref={flame} position={[0, 0.3, 0]} scale={[1, 1.9, 1]}>
+//         <sphereGeometry args={[0.024, 20, 16]} />
+//         <meshBasicMaterial color={[2.6, 1.5, 0.5]} />
+//       </mesh>
+//     </>
+//   );
+// }
 
 /** For a project flown by voice: a microphone with sound waves on both sides. */
 function Microphone() {
@@ -544,26 +548,28 @@ export const landmarks: Landmark[] = [
     big: 2.9,
     pose: [0.25, -0.6, 0],
   },
-  {
-    slug: "obituary-site",
-    Model: Candle,
-    tilt: 1.8,
-    around: -3.05,
-    spin: 1,
-    middle: 0.17,
-    big: 3,
-    pose: [0.3, 0, 0],
-  },
-  {
-    slug: "museum-database",
-    Model: Museum,
-    tilt: 0.1,
-    around: 0.4,
-    spin: -0.5,
-    middle: 0.14,
-    big: 2.6,
-    pose: [0.25, 0.55, 0],
-  },
+  // Hidden for now.
+  // {
+  //   slug: "obituary-site",
+  //   Model: Candle,
+  //   tilt: 1.8,
+  //   around: -3.05,
+  //   spin: 1,
+  //   middle: 0.17,
+  //   big: 3,
+  //   pose: [0.3, 0, 0],
+  // },
+  // Hidden for now.
+  // {
+  //   slug: "museum-database",
+  //   Model: Museum,
+  //   tilt: 0.1,
+  //   around: 0.4,
+  //   spin: -0.5,
+  //   middle: 0.14,
+  //   big: 2.6,
+  //   pose: [0.25, 0.55, 0],
+  // },
   {
     slug: "notes-app",
     Model: Pencil,
@@ -574,26 +580,28 @@ export const landmarks: Landmark[] = [
     big: 2.4,
     pose: [0.15, 0.3, -0.25],
   },
-  {
-    slug: "wordle-clone",
-    Model: LetterTiles,
-    tilt: 1.7,
-    around: -0.7,
-    spin: 0.0,
-    middle: 0.06,
-    big: 2.9,
-    pose: [0.35, -0.4, 0],
-  },
-  {
-    slug: "data-structures",
-    Model: NodeTree,
-    tilt: 1.8,
-    around: 2.14,
-    spin: -0.2,
-    middle: 0.26,
-    big: 2.3,
-    pose: [0.05, 0.35, 0],
-  },
+  // Hidden for now.
+  // {
+  //   slug: "wordle-clone",
+  //   Model: LetterTiles,
+  //   tilt: 1.7,
+  //   around: -0.7,
+  //   spin: 0.0,
+  //   middle: 0.06,
+  //   big: 2.9,
+  //   pose: [0.35, -0.4, 0],
+  // },
+  // Hidden for now.
+  // {
+  //   slug: "data-structures",
+  //   Model: NodeTree,
+  //   tilt: 1.8,
+  //   around: 2.14,
+  //   spin: -0.2,
+  //   middle: 0.26,
+  //   big: 2.3,
+  //   pose: [0.05, 0.35, 0],
+  // },
   {
     slug: "redteam-hacks",
     Model: Microphone,

@@ -7,11 +7,11 @@ import ModelViewer from "./descriptions/3d-model-viewer";
 import Communicate from "./descriptions/communicate";
 import AirlineApplication from "./descriptions/airline-application";
 import AnimalShelter from "./descriptions/animal-shelter";
-import ObituarySite from "./descriptions/obituary-site";
-import MuseumDatabase from "./descriptions/museum-database";
+// import ObituarySite from "./descriptions/obituary-site";
+// import MuseumDatabase from "./descriptions/museum-database";
 import NotesApp from "./descriptions/notes-app";
-import WordleClone from "./descriptions/wordle-clone";
-import DataStructures from "./descriptions/data-structures";
+// import WordleClone from "./descriptions/wordle-clone";
+// import DataStructures from "./descriptions/data-structures";
 
 export type ProjectImage = {
   src: string;
@@ -422,89 +422,91 @@ export const projects: Project[] = [
     ],
     description: AnimalShelter,
   },
-  {
-    slug: "obituary-site",
-    name: "Obituary Site",
-    theme: { deep: "#3a2442", accent: "#ffdc92" },
-    date: "Dec. 2022",
-    tags: ["Cloud", "IaC", "Web"],
-    technologies: [
-      "React",
-      "Python",
-      "Terraform",
-      "AWS",
-      "Cloudinary",
-      "ChatGPT API",
-    ],
-    dependencies: [],
-    repo: "https://github.com/Domgartner/last-show-safe",
-    images: [
-      {
-        src: "/projects/obituary-site/obituary-outline.webp",
-        beside: "AWS Services Used:",
-        alt: "Diagram of the AWS services behind the site",
-        width: 1500,
-        height: 1314,
-      },
-      {
-        src: "/projects/obituary-site/obituary-backend.webp",
-        beside: "Backend: Python and AWS Infrastructure Managed with Terraform",
-        alt: "Python code for the backend",
-        width: 1470,
-        height: 1286,
-      },
-      {
-        src: "/projects/obituary-site/obituary-ex.webp",
-        beside: "Core Functionality:",
-        alt: "An example obituary",
-        width: 1500,
-        height: 1146,
-      },
-      {
-        src: "/projects/obituary-site/populated-obituary.webp",
-        cover: true,
-        alt: "A page of several obituaries",
-        width: 1500,
-        height: 1182,
-      },
-    ],
-    description: ObituarySite,
-  },
-  {
-    slug: "museum-database",
-    name: "Museum Database",
-    theme: { deep: "#47193f", accent: "#f6cbb0" },
-    date: "Dec. 2022",
-    tags: ["Database"],
-    technologies: ["Python", "SQL"],
-    dependencies: ["mysql.connector", "tabulate"],
-    repo: "https://github.com/Domgartner/Museum-Database-ENSF300",
-    video: "https://www.youtube.com/embed/fe2ocVFF82o",
-    images: [
-      {
-        src: "/projects/museum-database/museum-db-design.webp",
-        beside: "Database Design",
-        alt: "Entity-relationship diagram of the museum database",
-        width: 1500,
-        height: 901,
-      },
-      {
-        src: "/projects/museum-database/museum-database.webp",
-        cover: true,
-        alt: "SQL script that fills the museum database",
-        width: 1500,
-        height: 928,
-      },
-      {
-        src: "/projects/museum-database/python-mdb.webp",
-        beside: "Application Functionality",
-        alt: "Python code for the museum application",
-        width: 1500,
-        height: 1053,
-      },
-    ],
-    description: MuseumDatabase,
-  },
+  // Hidden for now.
+  // {
+  //   slug: "obituary-site",
+  //   name: "Obituary Site",
+  //   theme: { deep: "#3a2442", accent: "#ffdc92" },
+  //   date: "Dec. 2022",
+  //   tags: ["Cloud", "IaC", "Web"],
+  //   technologies: [
+  //     "React",
+  //     "Python",
+  //     "Terraform",
+  //     "AWS",
+  //     "Cloudinary",
+  //     "ChatGPT API",
+  //   ],
+  //   dependencies: [],
+  //   repo: "https://github.com/Domgartner/last-show-safe",
+  //   images: [
+  //     {
+  //       src: "/projects/obituary-site/obituary-outline.webp",
+  //       beside: "AWS Services Used:",
+  //       alt: "Diagram of the AWS services behind the site",
+  //       width: 1500,
+  //       height: 1314,
+  //     },
+  //     {
+  //       src: "/projects/obituary-site/obituary-backend.webp",
+  //       beside: "Backend: Python and AWS Infrastructure Managed with Terraform",
+  //       alt: "Python code for the backend",
+  //       width: 1470,
+  //       height: 1286,
+  //     },
+  //     {
+  //       src: "/projects/obituary-site/obituary-ex.webp",
+  //       beside: "Core Functionality:",
+  //       alt: "An example obituary",
+  //       width: 1500,
+  //       height: 1146,
+  //     },
+  //     {
+  //       src: "/projects/obituary-site/populated-obituary.webp",
+  //       cover: true,
+  //       alt: "A page of several obituaries",
+  //       width: 1500,
+  //       height: 1182,
+  //     },
+  //   ],
+  //   description: ObituarySite,
+  // },
+  // Hidden for now.
+  // {
+  //   slug: "museum-database",
+  //   name: "Museum Database",
+  //   theme: { deep: "#47193f", accent: "#f6cbb0" },
+  //   date: "Dec. 2022",
+  //   tags: ["Database"],
+  //   technologies: ["Python", "SQL"],
+  //   dependencies: ["mysql.connector", "tabulate"],
+  //   repo: "https://github.com/Domgartner/Museum-Database-ENSF300",
+  //   video: "https://www.youtube.com/embed/fe2ocVFF82o",
+  //   images: [
+  //     {
+  //       src: "/projects/museum-database/museum-db-design.webp",
+  //       beside: "Database Design",
+  //       alt: "Entity-relationship diagram of the museum database",
+  //       width: 1500,
+  //       height: 901,
+  //     },
+  //     {
+  //       src: "/projects/museum-database/museum-database.webp",
+  //       cover: true,
+  //       alt: "SQL script that fills the museum database",
+  //       width: 1500,
+  //       height: 928,
+  //     },
+  //     {
+  //       src: "/projects/museum-database/python-mdb.webp",
+  //       beside: "Application Functionality",
+  //       alt: "Python code for the museum application",
+  //       width: 1500,
+  //       height: 1053,
+  //     },
+  //   ],
+  //   description: MuseumDatabase,
+  // },
   {
     slug: "notes-app",
     name: "Notes App",
@@ -526,61 +528,63 @@ export const projects: Project[] = [
     ],
     description: NotesApp,
   },
-  {
-    slug: "wordle-clone",
-    name: "Wordle Clone",
-    theme: { deep: "#13432e", accent: "#9fe983" },
-    date: "Sept. 2022",
-    tags: ["Web"],
-    technologies: ["JavaScript", "HTML", "CSS"],
-    dependencies: [],
-    repo: "https://github.com/Domgartner/Wordle-clone",
-    live: "https://domgartner-wordle.netlify.app/",
-    images: [
-      {
-        src: "/projects/wordle-clone/wordle-ss.webp",
-        cover: true,
-        alt: "A Wordle game in progress",
-        width: 1500,
-        height: 978,
-      },
-    ],
-    description: WordleClone,
-  },
-  {
-    slug: "data-structures",
-    name: "DSA",
-    theme: { deep: "#2f1f70", accent: "#cfb0ff" },
-    date: "Apr. 2022",
-    tags: [],
-    technologies: ["Java"],
-    dependencies: [],
-    repo: "https://github.com/Domgartner/ENSF338-FInalProject",
-    images: [
-      {
-        src: "/projects/data-structures/cdll-ss.webp",
-        beside: "Implemented Data Structures:",
-        alt: "Java code for the circular doubly linked list",
-        width: 1406,
-        height: 1332,
-      },
-      {
-        src: "/projects/data-structures/sll-ss.webp",
-        beside: "Implemented Data Structures:",
-        alt: "Java code for the singly linked list",
-        width: 1456,
-        height: 1446,
-      },
-      {
-        src: "/projects/data-structures/queue-ss.webp",
-        beside: "Functionality",
-        alt: "Java test cases for the queue",
-        width: 1500,
-        height: 1369,
-      },
-    ],
-    description: DataStructures,
-  },
+  // Hidden for now.
+  // {
+  //   slug: "wordle-clone",
+  //   name: "Wordle Clone",
+  //   theme: { deep: "#13432e", accent: "#9fe983" },
+  //   date: "Sept. 2022",
+  //   tags: ["Web"],
+  //   technologies: ["JavaScript", "HTML", "CSS"],
+  //   dependencies: [],
+  //   repo: "https://github.com/Domgartner/Wordle-clone",
+  //   live: "https://domgartner-wordle.netlify.app/",
+  //   images: [
+  //     {
+  //       src: "/projects/wordle-clone/wordle-ss.webp",
+  //       cover: true,
+  //       alt: "A Wordle game in progress",
+  //       width: 1500,
+  //       height: 978,
+  //     },
+  //   ],
+  //   description: WordleClone,
+  // },
+  // Hidden for now.
+  // {
+  //   slug: "data-structures",
+  //   name: "DSA",
+  //   theme: { deep: "#2f1f70", accent: "#cfb0ff" },
+  //   date: "Apr. 2022",
+  //   tags: [],
+  //   technologies: ["Java"],
+  //   dependencies: [],
+  //   repo: "https://github.com/Domgartner/ENSF338-FInalProject",
+  //   images: [
+  //     {
+  //       src: "/projects/data-structures/cdll-ss.webp",
+  //       beside: "Implemented Data Structures:",
+  //       alt: "Java code for the circular doubly linked list",
+  //       width: 1406,
+  //       height: 1332,
+  //     },
+  //     {
+  //       src: "/projects/data-structures/sll-ss.webp",
+  //       beside: "Implemented Data Structures:",
+  //       alt: "Java code for the singly linked list",
+  //       width: 1456,
+  //       height: 1446,
+  //     },
+  //     {
+  //       src: "/projects/data-structures/queue-ss.webp",
+  //       beside: "Functionality",
+  //       alt: "Java test cases for the queue",
+  //       width: 1500,
+  //       height: 1369,
+  //     },
+  //   ],
+  //   description: DataStructures,
+  // },
 ];
 
 export const findProject = (slug: string) =>
