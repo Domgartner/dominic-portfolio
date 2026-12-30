@@ -20,7 +20,7 @@ export default function ProjectPanel({
   live: boolean;
 }) {
   const { slug, name, date, tags, technologies, dependencies } = project;
-  const { repo, video, images, description } = project;
+  const { repo, video, tallVideo, images, description } = project;
   const heading = useRef<HTMLHeadingElement>(null);
   const index = projects.indexOf(project);
   const previous = projects[(index + projects.length - 1) % projects.length];
@@ -96,7 +96,12 @@ export default function ProjectPanel({
         className="panel-in no-scrollbar @container flex flex-col *:shrink-0 bg-(--deep) px-5 pt-8 pb-10 md:absolute md:inset-y-0 md:right-0 md:w-[60%] md:overflow-y-auto md:overscroll-contain md:rounded-l-[36px] md:px-[3.4vw] md:py-[3.4vw] md:shadow-[-30px_0_80px_#0006]"
       >
         {video ? (
-          <ProjectVideo name={name} video={video} poster={cover} />
+          <ProjectVideo
+            name={name}
+            video={video}
+            tall={tallVideo}
+            poster={cover}
+          />
         ) : (
           cover && (
             <ProjectPicture
