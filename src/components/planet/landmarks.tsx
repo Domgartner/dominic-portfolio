@@ -427,6 +427,54 @@ function ModelViewer() {
   );
 }
 
+/** For a star finder: a telescope on a tripod, aimed at a small constellation. */
+function Telescope() {
+  const stars = [
+    [0.02, 0.5, 0.026],
+    [0.12, 0.44, 0.02],
+    [0.19, 0.53, 0.032],
+  ] as const;
+  return (
+    <>
+      {[0.5, 2.6, 4.7].map((angle) => (
+        <Bar
+          key={angle}
+          from={[0, 0.2, 0]}
+          to={[Math.sin(angle) * 0.12, 0, Math.cos(angle) * 0.12]}
+          r={0.012}
+          color="wood"
+        />
+      ))}
+      <Ball r={0.032} at={[0, 0.21, 0]} color="slate" />
+      <group position={[0, 0.25, 0]} rotation={[0, 0, -0.95]}>
+        <Cylinder r={0.04} half={0.1} at={[0, -0.03, 0]} color="white" />
+        <Cylinder r={0.052} half={0.05} at={[0, 0.11, 0]} color="white" />
+        <Cylinder r={0.058} half={0.012} at={[0, 0.16, 0]} color="coral" />
+        <Cylinder r={0.045} half={0.004} at={[0, 0.172, 0]} color="screen" />
+        <Cylinder r={0.045} half={0.012} at={[0, 0.055, 0]} color="coral" />
+        <Cylinder r={0.024} half={0.035} at={[0, -0.16, 0]} color="slate" />
+      </group>
+      {stars.map(([x, y, r], i) => (
+        <Ball
+          key={i}
+          r={r}
+          at={[x, y, 0]}
+          color={i === 2 ? "amber" : "yellow"}
+        />
+      ))}
+      {stars.slice(1).map(([x, y], i) => (
+        <Bar
+          key={i}
+          from={[stars[i][0], stars[i][1], 0]}
+          to={[x, y, 0]}
+          r={0.006}
+          color="white"
+        />
+      ))}
+    </>
+  );
+}
+
 export type Landmark = {
   slug: string;
   Model: ComponentType;
@@ -565,5 +613,15 @@ export const landmarks: Landmark[] = [
     middle: 0.2,
     big: 2.7,
     pose: [0.15, 0.4, 0],
+  },
+  {
+    slug: "starfinder",
+    Model: Telescope,
+    tilt: 1.26,
+    around: 0.67,
+    spin: 1.15,
+    middle: 0.26,
+    big: 2.3,
+    pose: [0.15, -0.35, 0],
   },
 ];

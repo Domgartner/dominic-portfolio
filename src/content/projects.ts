@@ -1,6 +1,7 @@
 import type { Description } from "./descriptions/types";
 import AutomatedTargetLock from "./descriptions/automated-target-lock";
 import RedTeamHacks from "./descriptions/redteam-hacks";
+import StarFinder from "./descriptions/starfinder";
 import RollingStones from "./descriptions/rolling-stones";
 import ModelViewer from "./descriptions/3d-model-viewer";
 import Communicate from "./descriptions/communicate";
@@ -33,6 +34,8 @@ export type Project = {
   repo?: string;
   live?: string;
   video?: string;
+  /** For a video filmed upright, such as a YouTube Short. */
+  tallVideo?: boolean;
   /** Colours of the opened project: its background, and the accent for headings and buttons. */
   theme: { deep: string; accent: string };
   images: ProjectImage[];
@@ -142,6 +145,56 @@ export const projects: Project[] = [
     video: "https://www.youtube.com/embed/JMAWMnpiyGg",
     images: [],
     description: RedTeamHacks,
+  },
+  // The repository is private, so there is no code link.
+  {
+    slug: "starfinder",
+    name: "StarFinder",
+    theme: { deep: "#17293b", accent: "#ff9a76" },
+    date: "Dec. 2026",
+    tags: ["Mobile", "Computer Vision"],
+    technologies: ["React Native", "TypeScript", "Expo", "Swift", "Rust"],
+    dependencies: ["tetra3rs", "astronomy-engine", "satellite.js"],
+    video: "https://www.youtube.com/embed/5UH-JyboTZ0",
+    tallVideo: true,
+    images: [
+      {
+        src: "/projects/starfinder/app.webp",
+        cover: true,
+        alt: "Three screens of the app: tonight, the live camera and red mode",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/projects/starfinder/names.webp",
+        beside: "Which Star Is That?",
+        alt: "Names over a simulated sky, and the page for Betelgeuse",
+        width: 1400,
+        height: 1300,
+      },
+      {
+        src: "/projects/starfinder/photo.webp",
+        beside: "Reading Your Own Photos",
+        alt: "Saved pictures, and names on the photo “The Milky Way from Maine” by Melbornico, CC BY 4.0",
+        width: 1400,
+        height: 1300,
+      },
+      {
+        src: "/projects/starfinder/collection.webp",
+        beside: "Collecting All 88 Constellations",
+        alt: "A collection and a comparison with a friend, with sample data",
+        width: 1400,
+        height: 1300,
+      },
+      {
+        src: "/projects/starfinder/tonight.webp",
+        beside: "Planning the Night",
+        alt: "The sky tonight and its quality score, with sample data",
+        width: 1400,
+        height: 1300,
+      },
+    ],
+    description: StarFinder,
   },
   {
     slug: "rolling-stones",

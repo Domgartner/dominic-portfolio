@@ -8,15 +8,19 @@ import type { ProjectImage } from "@/content/projects";
 export default function ProjectVideo({
   name,
   video,
+  tall,
   poster,
 }: {
   name: string;
   video: string;
+  /** The player is upright, though the still before it is not. */
+  tall?: boolean;
   poster?: ProjectImage;
 }) {
   const [playing, setPlaying] = useState(false);
   const frame =
-    "relative block aspect-video w-full overflow-hidden rounded-2xl bg-space shadow-[0_24px_60px_#0007]";
+    "relative block overflow-hidden rounded-2xl bg-space shadow-[0_24px_60px_#0007]";
+  const wide = "aspect-video w-full";
 
   if (playing)
     return (
@@ -24,14 +28,14 @@ export default function ProjectVideo({
         src={`${video}?autoplay=1`}
         title={`${name} demo video`}
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        className={frame}
+        className={`${frame} ${tall ? "mx-auto aspect-9/16 w-[min(100%,46svh)]" : wide}`}
       />
     );
   return (
     <button
       type="button"
       onClick={() => setPlaying(true)}
-      className={`group cursor-pointer ${frame}`}
+      className={`group cursor-pointer ${frame} ${wide}`}
     >
       {poster && (
         <Image
