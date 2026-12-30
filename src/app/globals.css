@@ -402,3 +402,158 @@ body {
     transition: none;
   }
 }
+
+/*
+ * Covers the page while it loads. The planet has the size and place of the real
+ * one in planet/Scene.tsx, and waits small in the middle of the screen.
+ */
+.loader {
+  --tall: max(100svh, 620px);
+  --size: min(var(--tall) * 0.676, 72.7vw);
+  --x: 0vw;
+  --y: calc(var(--tall) * 0.618 - 50svh);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  /* Uncovers the page even if the scripts never arrive. */
+  animation: loader-end 0.6s 12s forwards;
+
+  @media (width >= 48rem) {
+    --size: min(var(--tall) * 0.676, 42.6vw);
+    --x: 19vw;
+    --y: calc(var(--tall) * 0.599 - 50svh);
+  }
+
+  /* Not loader-end again: an animation that keeps its name keeps its start time. */
+  &[data-leave] {
+    pointer-events: none;
+  }
+  &[data-leave="fade"] {
+    animation: loader-leave 0.5s forwards;
+  }
+  &[data-leave="land"] {
+    animation: loader-leave 0.3s 0.8s forwards;
+
+    .loader-sky {
+      animation: loader-fade 0.7s 0.2s both;
+    }
+    .loader-planet {
+      animation: loader-land 0.9s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+    }
+    .loader-orbit {
+      opacity: 0;
+      transition: opacity 0.45s 0.15s;
+    }
+  }
+}
+.loader-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 22%, #e9e3ff 1px, #0000 2px),
+    radial-gradient(circle at 27% 71%, #e9e3ff 1px, #0000 2px),
+    radial-gradient(circle at 38% 12%, #e9e3ff 1px, #0000 2px),
+    radial-gradient(circle at 63% 86%, #e9e3ff 1px, #0000 2px),
+    radial-gradient(circle at 74% 18%, #e9e3ff 1px, #0000 2px),
+    radial-gradient(circle at 88% 58%, #e9e3ff 1px, #0000 2px),
+    linear-gradient(#170f38, #43185c 55%, #241046 82%, #0b0a24);
+}
+.loader-planet {
+  position: absolute;
+  top: calc(50% - var(--size) / 2);
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  transform: scale(0.36);
+}
+.loader-globe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #0f6fc4;
+  box-shadow: 0 0 calc(var(--size) * 0.2) #3a5cffaa;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 64% 30%,
+      #fff3,
+      #0000 38%,
+      #12083a66 72%,
+      #12083acc
+    );
+  }
+}
+.loader-land {
+  width: 400%;
+  max-width: none;
+  height: 100%;
+  fill: #6fb04a;
+  animation: loader-turn 5s linear infinite;
+}
+.loader-orbit {
+  position: absolute;
+  inset: -24%;
+  animation: loader-orbit 1.8s linear infinite;
+}
+.loader-trail {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#0000 35%, #ffd25e);
+  mask: radial-gradient(closest-side, #0000 97%, #000 97.5% 99.5%, #0000);
+}
+.loader-rocket {
+  position: absolute;
+  top: 0.9%;
+  left: 50%;
+  width: 9%;
+  /* Its tail is at the head of the trail, and its nose points along the orbit. */
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+@keyframes loader-turn {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes loader-orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes loader-land {
+  to {
+    transform: translate(var(--x), var(--y));
+  }
+}
+@keyframes loader-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes loader-end {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes loader-leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-land,
+  .loader-orbit {
+    animation: none;
+  }
+  .loader[data-leave="land"] {
+    animation-delay: 0s;
+  }
+}

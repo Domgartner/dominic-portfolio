@@ -11,6 +11,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { Safe, useCanDraw3D } from "@/components/Live3D";
+import Loader from "@/components/Loader";
 import ProjectPanel from "@/components/ProjectPanel";
 import TypedWords from "@/components/TypedWords";
 import { findProject, projects } from "@/content/projects";
@@ -343,6 +344,12 @@ export default function PlanetSection() {
 
         {open && <ProjectPanel key={open.slug} project={open} live={live} />}
       </div>
+
+      {/* Off screen, the planet does not draw, so there is nothing to wait for. */}
+      <Loader
+        ready={!live || ready || !running}
+        landing={running && !isOpen}
+      />
     </section>
   );
 }
